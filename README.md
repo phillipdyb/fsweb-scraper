@@ -1,3 +1,18 @@
+> ## ⚠️ DEGRADED: login currently broken
+>
+> **Status as of 2026-12-08:** the scraper can no longer log in to Studentweb, so it does **not** detect new grades or send notifications.
+>
+> **Why:** the scraper logs in with a student ID and a 4-digit PIN. Studentweb no longer shows the PIN field on the login page (at least for NTNU) and now requires an email-based login step instead. The script fails with:
+>
+> ```
+> playwright._impl._errors.TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+>   - waiting for get_by_role("textbox", name="PIN code (4 digits):")
+> ```
+>
+> **What this means for you:** the installation and cron instructions below describe the old login flow and will not work until the login step is rewritten. Don't leave the cron job running, since it will just fail on every run.
+>
+> Other institutions may still use the PIN login. If it works for you, this notice may not apply.
+
 # fsweb-scraper
 
 Scrapes your grades from [Studentweb (fsweb.no)](https://fsweb.no/studentweb/) and sends a push notification via [ntfy](https://ntfy.sh) whenever a new grade appears.
